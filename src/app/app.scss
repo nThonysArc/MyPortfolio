@@ -1,0 +1,21 @@
+@use '/src/styles/_variables.scss' as v;
+
+.main-content {
+  margin-left: v.$sidebar-width;
+  padding: 40px;               // Espacio interno para que el texto respire
+  min-height: 100vh;
+  background-color: #121212;   // Fondo del resto de la web
+  color: white;
+  
+  // Transición suave por si luego lo haces colapsable
+  transition: margin-left 0.3s ease; 
+}
+
+// (Opcional) Ajuste rápido para móviles para que no se rompa
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0; // En celular ocupamos todo
+    padding: 20px;
+  }
+  // Nota: En celular tendrías que ocultar el sidebar o hacerlo menú hamburguesa
+}

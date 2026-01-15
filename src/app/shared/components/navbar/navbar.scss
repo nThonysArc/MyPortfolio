@@ -1,0 +1,136 @@
+// --- VARIABLES (Puedes moverlas a tu styles.scss global luego) ---
+$primary-color: #3b82f6;      // Un azul eléctrico moderno
+$bg-color: rgba(15, 23, 42, 0.8); // Fondo oscuro semi-transparente
+$text-color: #f8fafc;         // Blanco hueso
+$hover-bg: rgba(255, 255, 255, 0.1);
+$mobile-bg: #0f172a;          // Fondo sólido para móvil
+
+// --- ESTILOS GENERALES ---
+:host {
+  display: block;
+  position: sticky; // Se queda pegado arriba al hacer scroll
+  top: 0;
+  z-index: 1000;    // Siempre encima de todo
+}
+
+.navbar {
+  background-color: $bg-color;
+  backdrop-filter: blur(12px); // Efecto vidrio borroso
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  height: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 1.5rem;
+}
+
+.navbar-container {
+  width: 100%;
+  max-width: 1200px; // Ancho máximo del contenido
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+// --- LOGO ---
+.logo {
+  color: $text-color;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+
+  span {
+    color: $primary-color;
+  }
+}
+
+// --- MENÚ DE NAVEGACIÓN (Escritorio) ---
+.nav-menu {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    a {
+      color: $text-color;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: $hover-bg;
+        color: $primary-color;
+      }
+
+      // Clase automática de Angular RouterLinkActive
+      &.active-link {
+        color: $primary-color;
+        background-color: rgba($primary-color, 0.1);
+      }
+    }
+  }
+}
+
+// --- HAMBURGER BUTTON (Oculto por defecto) ---
+.hamburger {
+  display: none;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  
+  .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    transition: all 0.3s ease-in-out;
+    background-color: $text-color;
+    border-radius: 2px;
+  }
+}
+
+// --- RESPONSIVE (Móviles y Tablets) ---
+@media screen and (max-width: 768px) {
+  
+  // Mostrar el botón hamburguesa
+  .hamburger {
+    display: block;
+    z-index: 1001; // Encima del menú abierto
+  }
+
+  // Estilos del menú móvil
+  .nav-menu {
+    position: fixed;
+    top: 70px; // Justo debajo del navbar
+    left: -100%; // Oculto a la izquierda fuera de pantalla
+    flex-direction: column;
+    background-color: $mobile-bg;
+    width: 100%;
+    height: calc(100vh - 70px); // Resto de la altura
+    align-items: center;
+    justify-content: center; // Centrar links verticalmente
+    gap: 2rem;
+    transition: 0.4s ease-in-out;
+    border-top: 1px solid rgba(255,255,255,0.1);
+
+    // Cuando el signal isMobileMenuOpen es true:
+    &.active {
+      left: 0; // Entra a la pantalla
+    }
+
+    li a {
+      font-size: 1.5rem; // Letra más grande en móvil
+    }
+  }
+
+  // Animación del icono Hamburguesa a "X" (Opcional)
+  // Requiere lógica adicional en el HTML para agregar clase al botón,
+  // o podemos dejarlo simple por ahora.
+}
