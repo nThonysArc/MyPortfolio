@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import {RouterLink, RouterLinkActive} from '@angular/router';
 
 @Component({
@@ -8,5 +8,9 @@ import {RouterLink, RouterLinkActive} from '@angular/router';
   styleUrl: './sidebar.scss',
 })
 export class Sidebar {
+  isexpanded = signal(false);
 
+  handlehover(state:boolean){
+    this.isexpanded.set(state);
+  }
 }
