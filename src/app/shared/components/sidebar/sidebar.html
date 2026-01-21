@@ -14,8 +14,11 @@
         <a routerLink="/" 
            routerLinkActive="active" 
            [routerLinkActiveOptions]="{exact: true}">
-           <span class="icon"></span> Home
+           <img src= "images\home.png" alt="Home" class="custom-icon">
+           
+           <span class="text" *ngIf= "isexpanded()" > Home</span>
         </a>
+        
       </li>
       <li>
         <a routerLink="/projects" routerLinkActive="active">
