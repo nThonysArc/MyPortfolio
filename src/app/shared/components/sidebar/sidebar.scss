@@ -4,26 +4,37 @@
   display: block;
     height: 100%;
 }
-
+.li {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
 .sidebar-container {
-
   width: v.$sidebar-width; 
   height: 100vh; 
   
-  position: sticky; 
-  top: 0; 
-  
+  position: sticky;
+  top: 0;
+ 
   background-color: v.$bg-color;
   color: v.$text-color;
+
   display: flex;
+  //Comportamiento en columna cuando se comprime el sidebar
   flex-direction: column;
-  padding: 2rem 1.5rem;
-  box-shadow: 4px 0 15px rgba(0,0,0,0.3);
+  //Espaciado del sidebar con containerMain
+  padding: 2rem 2rem;
+  align-items: center;
+  //
+  box-shadow: px 0 15px rgba(0,0,0,0.3);
   z-index: 1000;
-  transition: width 0.3s ease-in-out;
-  overflow-y: auto; 
+  transition: width 0.4s ease-in-out;
 }
 
 .sidebar-container.expanded {
-  width: 400px; 
+  width: 250px; 
+}
+.SizeSideBar-icon {
+  width: v.$SideBar-icon-size;
+  height: v.$SideBar-icon-size;
 }

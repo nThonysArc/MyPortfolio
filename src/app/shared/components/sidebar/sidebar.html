@@ -10,24 +10,28 @@
 
   <nav class="nav-links">
     <ul>
-      <li>
+      <li class="li">
         <a routerLink="/" 
            routerLinkActive="active" 
            [routerLinkActiveOptions]="{exact: true}">
-           <img src= "images\home.png" alt="Home" class="custom-icon">
-           
-           <span class="text" *ngIf= "isexpanded()" > Home</span>
-        </a>
-        
-      </li>
-      <li>
-        <a routerLink="/projects" routerLinkActive="active">
-           <span class="icon"></span> Proyectos
+           <img src= "/images/Home.png" alt="Home" class="SizeSideBar-icon">
+           <span class="text" *ngIf= "isexpanded()" >Home</span>
         </a>
       </li>
-      <li>
-        <a routerLink="/about" routerLinkActive="active">
-           <span class="icon"></span> Sobre mí
+      <li class="li">
+        <a routerLink="/" 
+           routerLinkActive="active" 
+           [routerLinkActiveOptions]="{exact: true}">
+           <img src= "/images/FolderCode.png" alt="FolderCode" class="SizeSideBar-icon">
+           <span class="text" *ngIf= "isexpanded()" >Projects</span>
+        </a>
+      </li>
+      <li class="li">
+        <a routerLink="/" 
+           routerLinkActive="active" 
+           [routerLinkActiveOptions]="{exact: true}">
+           <img src= "/images/AboutM.png" alt="AboutM" class="SizeSideBar-icon">
+           <span class="text" *ngIf= "isexpanded()" >About Me</span>
         </a>
       </li>
     </ul>
