@@ -4,24 +4,33 @@
   display: block;
     height: 100%;
 }
-
+.nav-links a {
+  text-decoration: none;
+}
+.main-name {
+  @include v.h1_defect_global_style;
+}
 .ul {
   display: flex;
+  flex-direction: column; // para centrarlo como columna
   list-style: none;
-  padding: 0;
-  margin: 0;
   justify-content: center;
+  padding: 0; // dejar en cero cualquier margen o padding por defecto
 }
 .li{
   display: flex;
   list-style: none;
   justify-content: center;
-
+  padding: 0;
+  flex-direction: column; // para centrarlo como columna
+}
+.text{
+  color: v.$Styles-links-Sidebar-fonts;
 }
 .sidebar-container {
+  box-sizing: content-box;
   width: v.$sidebar-width; 
   height: 100vh; 
-  
   position: sticky;
   top: 0;
  
