@@ -15,7 +15,7 @@
            routerLinkActive="active" 
            [routerLinkActiveOptions]="{exact: true}">
            <img src= "/images/Home.png" alt="Home" class="SizeSideBar-icon">
-           <span class="text" *ngIf= "isexpanded()" >Home</span>
+           <span class="text" #TextAnimated *ngIf= "isexpanded()" >Home</span>
         </a>
       </li>
       <li class="li">
@@ -23,7 +23,7 @@
            routerLinkActive="active" 
            [routerLinkActiveOptions]="{exact: true}">
            <img src= "/images/FolderCode.png" alt="FolderCode" class="SizeSideBar-icon">
-           <span class="text" *ngIf= "isexpanded()" >Projects</span>
+           <span class="text" #TextAnimated *ngIf= "isexpanded()" >Projects</span>
         </a>
       </li>
       <li class="li">
@@ -31,7 +31,7 @@
            routerLinkActive="active" 
            [routerLinkActiveOptions]="{exact: true}">
            <img src= "/images/AboutM.png" alt="AboutM" class="SizeSideBar-icon">
-           <span class="text" *ngIf= "isexpanded()" >About Me</span>
+           <span class="text" #TextAnimated *ngIf= "isexpanded()" >About Me</span>
         </a>
       </li>
     </ul>

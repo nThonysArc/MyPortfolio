@@ -6,9 +6,11 @@
 }
 .nav-links a {
   text-decoration: none;
+  overflow: hidden;
 }
 .main-name {
   @include v.h1_defect_global_style;
+  color: v.$Styles-links-Sidebar-fonts;
 }
 .ul {
   display: flex;
@@ -24,8 +26,43 @@
   padding: 0;
   flex-direction: column; // para centrarlo como columna
 }
-.text{
+.text::after{
   color: v.$Styles-links-Sidebar-fonts;
+  content: "/";
+  animation-name: parpadear;
+  animation-duration: 1s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  
+}
+/////////////////// animaicon imitacion de pardadeo de cursor sobre letra ///////////////////
+@keyframes parpadear {
+  0% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0;
+  }
+  90% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.role {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  flex-direction: column; // para centrarlo como columna
+  color: v.$text-muted;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
 }
 .sidebar-container {
   box-sizing: content-box;
