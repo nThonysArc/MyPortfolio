@@ -2,13 +2,32 @@
 
 .app-layout {
   display: grid;
-  grid-template-columns: v.$sidebar-width 1fr; 
+  // Columna 1: Sidebar (ajustada). Columna 2: Resto (1fr)
+  grid-template-columns: min-content 1fr; 
+  // Fila 1: Ocupa todo el espacio sobrante (1fr). Fila 2: Altura del footer (auto)
+  grid-template-rows: 1fr auto; 
   min-height: 100vh;
   width: auto;
 }
 
+// 1. EL SIDEBAR: Se queda en la columna 1, pero se estira de arriba a abajo
+app-sidebar {
+  grid-column: 1;
+  grid-row: 1 / -1; // "/ -1" significa "hasta la última línea"
+}
+
+// 2. EL CONTENIDO (Negro): Columna 2, Fila 1 (se estirará gracias al 1fr del grid)
 .main-content {
+  grid-column: 2;
+  grid-row: 1;
+  
   padding: 40px;
   background-color: #121212;
   color: white;
+}
+
+// 3. EL FOOTER: Lo forzamos a la Columna 2, Fila 2 (debajo del contenido)
+app-footer {
+  grid-column: 2;
+  grid-row: 2;
 }
