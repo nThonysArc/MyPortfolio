@@ -1,5 +1,5 @@
-import { Component, signal, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
-import {RouterLink, RouterLinkActive} from '@angular/router';
+import { Component, signal, ViewChildren, QueryList, ElementRef, effect } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from "@angular/common";
 
 @Component({
@@ -9,27 +9,38 @@ import { CommonModule } from "@angular/common";
   styleUrl: './sidebar.scss',
 })
 export class Sidebar {
-  
   isexpanded = signal(false);
-
-  @ViewChild('TextAnimated') textElement!: ElementRef;
-  ngAfterViewInit(){
-    const textEl = this.textElement.nativeElement;
-    const str = textEl.innerHTML;
-    textEl.innerHTML = '';
-    const speed = 120;
-    let i = 0;
-    const typerWriter = () => {
-      if (i < str.length) {
-        textEl.innerHTML += str.charAt(i);
-        i++;
-        setTimeout(typerWriter, speed);
+  @ViewChildren('TextAnimated') textElements!: QueryList<ElementRef>;
+  constructor() {
+    effect(() => {
+      if (this.isexpanded()) {
+        //setTimeout para esperar un tick a que Angular renderice los elementos de *ngIf
+        setTimeout(() => {
+          this.animateAllTexts();
+        }, 50);
       }
-  };
-  setTimeout(typerWriter, speed);
-}
-  handlehover(state:boolean){
+    });
+  }
+  animateAllTexts() {
+    this.textElements.forEach((elementRef) => {
+      const textEl = elementRef.nativeElement;
+      const originalText = textEl.innerText.trim(); 
+      if(!originalText) return; 
+      textEl.innerHTML = ''; 
+      const speed = 100;
+      let i = 0;
+      const typeWriter = () => {
+        if (i < originalText.length && this.isexpanded()) {
+          textEl.innerHTML += originalText.charAt(i);
+          i++;
+          setTimeout(typeWriter, speed);
+        }
+      };
+
+      typeWriter();
+    });
+  }
+  handlehover(state: boolean) {
     this.isexpanded.set(state);
   }
-  
 }

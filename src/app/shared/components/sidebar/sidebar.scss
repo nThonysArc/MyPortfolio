@@ -26,14 +26,19 @@
   padding: 0;
   flex-direction: column; // para centrarlo como columna
 }
+
+.text {
+  white-space: nowrap; 
+  display: inline-block;
+  min-height: 1.2em; // Reserva el espacio de altura
+}
 .text::after{
   color: v.$Styles-links-Sidebar-fonts;
-  content: "/";
+  content: "|";
   animation-name: parpadear;
   animation-duration: 1s;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
-  
 }
 /////////////////// animaicon imitacion de pardadeo de cursor sobre letra ///////////////////
 @keyframes parpadear {
