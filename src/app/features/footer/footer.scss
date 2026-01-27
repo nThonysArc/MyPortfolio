@@ -1,0 +1,29 @@
+.footer-container {
+    display: grid;
+    grid-template-columns: 1fr,2fr,1fr;
+
+    grid-template-rows: auto auto;
+
+    grid-template-areas:
+
+        "section1 section2 section3"
+        "section4 section4 section4";
+
+    gap: 20px;
+    padding: 40px;
+}
+.area-section1 {
+    grid-area: section1;
+}
+.area-section2 {
+    grid-area: section2; text-align: center;
+}
+.area-section3 {
+    grid-area: section3; text-align: right;
+}
+:host {
+    display: block;
+    width: 100%; //Para que ocupe todo el ancho de la pantalla
+    height: 50px; //altura del footer
+    margin: 0;
+}
