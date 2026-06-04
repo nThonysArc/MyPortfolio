@@ -12,7 +12,7 @@ export class Sidebar {
   isexpanded = signal(false);
   @ViewChildren('TextAnimated') textElements!: QueryList<ElementRef>;
   constructor() {
-    effect(() => {
+    effect(() => { //deteccion cuando se abre el sidebar
       if (this.isexpanded()) {
         //setTimeout para esperar un tick a que Angular renderice los elementos de *ngIf
         setTimeout(() => {
@@ -36,7 +36,6 @@ export class Sidebar {
           setTimeout(typeWriter, speed);
         }
       };
-
       typeWriter();
     });
   }

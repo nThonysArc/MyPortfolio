@@ -1,0 +1,6 @@
+@use '../../../styles/variables' as v;
+
+.main-name {
+  @include v.h1_defect_global_style;
+  color: v.$Styles-links-Sidebar-fonts;
+}

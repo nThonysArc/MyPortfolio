@@ -4,13 +4,24 @@
   display: block;
     height: 100%;
 }
+.avatar {
+  color: rgb(0, 0, 0);
+  font-style: italic;
+  font-size: 3rem;
+  background-color: v.$text-muted;
+  width: 50px;
+  height: 55px; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 8px rgb(9, 252, 1);;
+  font-weight: bold;
+}
 .nav-links a {
   text-decoration: none;
   overflow: hidden;
-}
-.main-name {
-  @include v.h1_defect_global_style;
-  color: v.$Styles-links-Sidebar-fonts;
 }
 .ul {
   display: flex;
@@ -92,7 +103,7 @@
 }
 
 .sidebar-container.expanded {
-  width: 250px; 
+  width: 100px; 
 }
 .SizeSideBar-icon {
   width: v.$SideBar-icon-size;
